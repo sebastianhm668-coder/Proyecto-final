@@ -7,10 +7,8 @@ const catalogo = [
     { codigo: "p005", nombre: "bebida", precio: 5000 }
 ];
 
-// array de objetos para guardar los registros del pedido
 let pedido = [];
 
-// referencias a elementos del dom
 const selectProducto = document.getElementById("select-producto");
 const precioUnitario = document.getElementById("precio-unitario");
 const inputCantidad = document.getElementById("input-cantidad");
@@ -52,7 +50,7 @@ function obtenerProductoSeleccionado() {
     return null;
 }
 
-// funcion 3: actualizar vista previa de precio unitario y subtotal antes de agregar
+// funcion 3: actualizar vista previa de precio unitario y subtotaL
 function actualizarVistaPrevia() {
     const producto = obtenerProductoSeleccionado();
     const cantidad = Number(inputCantidad.value);
@@ -73,7 +71,7 @@ function actualizarVistaPrevia() {
     }
 }
 
-// funcion 4: validar entradas y agregar el registro al array del pedido
+// funcion 4: validar entradas y agregar el registro del array del pedido
 function registrarProducto() {
     mensajeError.textContent = "";
     const producto = obtenerProductoSeleccionado();
@@ -109,7 +107,7 @@ function registrarProducto() {
     calcularLiquidacion();
 }
 
-// funcion 5: mostrar dinamicamente los registros en la tabla html
+// funcion 5: mostrar los registros en la tabla html
 function renderizarDetalle() {
     tablaDetalle.innerHTML = "";
 
@@ -156,7 +154,7 @@ function calcularLiquidacion() {
     totalPagar.textContent = formatearPesos(total);
 }
 
-// funcion 7: reiniciar completamente el pedido
+// funcion 7: reiniciar el pedido
 function reiniciarPedido() {
     pedido = [];
     selectProducto.value = "";
@@ -168,11 +166,10 @@ function reiniciarPedido() {
     calcularLiquidacion();
 }
 
-// eventos con addEventListener
+
 selectProducto.addEventListener("change", actualizarVistaPrevia);
 inputCantidad.addEventListener("input", actualizarVistaPrevia);
 btnAgregar.addEventListener("click", registrarProducto);
 btnNuevo.addEventListener("click", reiniciarPedido);
 
-// inicializacion al cargar la pagina
 cargarCatalogo();
